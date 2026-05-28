@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexByte | Cửa Hàng Máy Tính & Thiết Bị Gaming Cao Cấp</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- 1. LANDING BRAND PAGE (LANDER) -->
+    <div id="landing-view" class="view-pane active">
+      <div class="landing-bg-glow"></div>
+      <canvas id="landing-starfield"></canvas>
+      
+      <div class="landing-content">
+        <div class="landing-logo-badge">
+          <div class="logo-icon"></div>
+        </div>
+        <h1 class="landing-title text-gradient-cyan">APEXBYTE</h1>
+        <p class="landing-subtitle">KỶ NGUYÊN PHẦN CỨNG CHIẾN GAME & CÔNG NGHỆ ĐỈNH CAO</p>
+        <p class="landing-motto">Hiệu năng tối thượng • Lắp ráp tương tác • Trải nghiệm đẳng cấp</p>
+        
+        <button class="btn btn-primary btn-portal" id="enter-store-btn">
+          <span>BƯỚC VÀO CỬA HÀNG</span> <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div class="landing-features">
+          <div class="landing-feature-card">
+            <i class="fas fa-microchip"></i>
+            <h3>Hiệu Năng Vượt Trội</h3>
+            <p>CPU, GPU đỉnh cao, được cân chỉnh tối ưu hiệu suất.</p>
+          </div>
+          <div class="landing-feature-card">
+            <i class="fas fa-tools"></i>
+            <h3>Tự Lắp Ráp Thông Minh</h3>
+            <p>PC Builder tương tác 3D thay đổi giá trực tiếp.</p>
+          </div>
+          <div class="landing-feature-card">
+            <i class="fas fa-headset"></i>
+            <h3>Hỗ Trợ Tận Tâm</h3>
+            <p>Trợ lý AI thông minh tư vấn kỹ thuật mọi lúc.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2. MAIN E-COMMERCE STORE VIEW -->
+    <div id="store-view" class="view-pane" style="display: none;">
+      <!-- Header / Navbar -->
+      <header id="main-header">
+        <div class="container header-inner">
+          <a href="#" class="logo" id="header-logo-home">
+            <div class="logo-icon"></div>
+            <span class="text-gradient-neon">ApexByte</span>
+          </a>
+
+          <nav class="nav-links" id="nav-menu">
+            <span class="nav-item active" data-type="scroll" data-target="home">Trang Chủ</span>
+            <span class="nav-item" data-type="scroll" data-target="widgets-section">Tự Build PC & Ưu Đãi</span>
+            
+            <!-- Nhóm Sản Phẩm Dropdown -->
+            <div class="nav-dropdown-wrapper">
+              <span class="nav-item dropdown-trigger">Sản Phẩm <i class="fas fa-chevron-down" style="font-size: 10px; margin-left: 4px; transition: transform var(--transition-fast);"></i></span>
+              <div class="nav-dropdown-menu">
+                <span class="dropdown-item" data-type="category" data-filter="laptop"><i class="fas fa-laptop"></i> Laptop Gaming & Workstation</span>
+                <span class="dropdown-item" data-type="category" data-filter="desktop"><i class="fas fa-desktop"></i> PC Gaming Custom</span>
+                <span class="dropdown-item" data-type="category" data-filter="components"><i class="fas fa-microchip"></i> Linh Kiện Cao Cấp</span>
+                <span class="dropdown-item" data-type="category" data-filter="accessories"><i class="fas fa-keyboard"></i> Phụ Kiện Cao Cấp</span>
+                <div class="dropdown-divider"></div>
+                <span class="dropdown-item" data-type="category" data-filter="all"><i class="fas fa-th-large"></i> Xem Tất Cả Sản Phẩm</span>
+              </div>
+            </div>
+
+            <span class="nav-item" data-type="custom" id="nav-ai-support"><i class="fas fa-headset" style="margin-right: 4px; color: var(--primary);"></i>Trợ Lý AI</span>
+          </nav>
+
+          <div class="header-controls">
+            <div class="search-bar-container">
+              <i class="fas fa-search"></i>
+              <input type="text" id="header-search-input" class="search-input" placeholder="Tìm linh kiện, laptop...">
+              <div class="search-suggestions-box" id="header-search-suggestions"></div>
+            </div>
+
+            <div class="icon-btn" id="open-cart-btn" title="Xem giỏ hàng">
+              <i class="fas fa-shopping-cart"></i>
+              <div class="cart-badge" id="cart-badge-count" style="display: none;">0</div>
+            </div>
+
+            <div class="icon-btn" id="open-auth-btn" title="Tài khoản">
+              <i class="fas fa-user"></i>
+            </div>
+
+            <div class="menu-toggle" id="menu-toggle-btn">
+              <i class="fas fa-bars"></i>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero Section -->
+      <section class="hero-section" id="home">
+        <div class="container hero-grid">
+          <div class="hero-text scroll-reveal">
+            <div class="hero-tag">
+              <i class="fas fa-bolt"></i> Phần Cứng Thế Hệ Mới Đã Sẵn Sàng
+            </div>
+            <h1 class="hero-title text-gradient-cyan">Nâng Tầm Không Gian Số Của Bạn</h1>
+            <p class="hero-desc">Trải nghiệm hiệu năng vượt trội với các cấu hình máy tính custom tản nhiệt nước đỉnh cao và thiết bị ngoại vi chuyên nghiệp từ ApexByte.</p>
+            <div class="hero-buttons">
+              <a href="#products-catalog" class="btn btn-primary">
+                <i class="fas fa-shopping-bag"></i> Mua Ngay
+              </a>
+              <a href="#pc-builder-section" class="btn btn-secondary">
+                <i class="fas fa-tools"></i> Tự Build PC
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual scroll-reveal">
+            <div class="hero-glow-ring"></div>
+            
+            <div class="floating-badge b-1">
+              <div class="badge-icon">
+                <i class="fas fa-microchip"></i>
+              </div>
+              <div class="badge-text">
+                <div>CPU Đỉnh Cao</div>
+                <div>Core Ultra 9</div>
+              </div>
+            </div>
+
+            <div class="floating-badge b-2">
+              <div class="badge-icon">
+                <i class="fas fa-tachometer-alt"></i>
+              </div>
+              <div class="badge-text">
+                <div>Sức Mạnh GPU</div>
+                <div>RTX 4090 Dual</div>
+              </div>
+            </div>
+
+            <div class="hero-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=600&q=80" id="hero-carousel-img" alt="Laptop Gaming Apex X15">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Cards Section -->
+      <section class="categories-quick-section scroll-reveal">
+        <div class="container categories-grid">
+          <div class="category-card cat-laptop" data-category="laptop">
+            <div class="cat-header">
+              <i class="fas fa-laptop cat-icon"></i>
+              <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+            <div class="cat-info">
+              <h3>Máy Tính Xách Tay</h3>
+              <p>Trạm chiến game di động đỉnh cao</p>
+            </div>
+          </div>
+
+          <div class="category-card cat-desktop" data-category="desktop">
+            <div class="cat-header">
+              <i class="fas fa-desktop cat-icon"></i>
+              <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+            <div class="cat-info">
+              <h3>Máy Tính Để Bàn</h3>
+              <p>Cấu hình tản nhiệt nước mạnh mẽ</p>
+            </div>
+          </div>
+
+          <div class="category-card cat-accessories" data-category="accessories">
+            <div class="cat-header">
+              <i class="fas fa-keyboard cat-icon"></i>
+              <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+            <div class="cat-info">
+              <h3>Phụ Kiện Máy Tính</h3>
+              <p>Bàn phím, chuột và tai nghe cao cấp</p>
+            </div>
+          </div>
+
+          <div class="category-card cat-components" data-category="components">
+            <div class="cat-header">
+              <i class="fas fa-microchip cat-icon"></i>
+              <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+            <div class="cat-info">
+              <h3>Linh Kiện Máy Tính</h3>
+              <p>CPU, GPU, RAM và Nguồn tối tân</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Widgets Section -->
+      <section class="widgets-section" id="widgets-section">
+        <div class="container">
+          <div class="section-header scroll-reveal">
+            <span class="section-subtitle">Tính Năng Độc Quyền</span>
+            <h2 class="section-title text-gradient-cyan">Tự Lắp Ráp PC & Ưu Đãi Đặc Biệt</h2>
+          </div>
+
+          <div class="widgets-grid">
+            
+            <!-- Countdown Flash Sale Widget -->
+            <div class="widget-countdown-card scroll-reveal">
+              <div class="widget-title-area">
+                <h3 class="text-gradient-neon">Cơ Hội Giảm Giá Trong Ngày</h3>
+                <span class="widget-badge" id="discount-badge">-30% GIẢM</span>
+              </div>
+              
+              <p class="hero-desc" style="font-size: 14px; margin-bottom: 12px;">Sở hữu ngay mẫu bàn phím cơ hot nhất trước khi hết giờ. Số lượng ưu đãi cực kỳ giới hạn!</p>
+              
+              <div class="sale-timer" id="countdown-timer">
+                <div class="timer-block">
+                  <div class="timer-num" id="t-hours">02</div>
+                  <div class="timer-label">Giờ</div>
+                </div>
+                <div class="timer-block">
+                  <div class="timer-num" id="t-mins">45</div>
+                  <div class="timer-label">Phút</div>
+                </div>
+                <div class="timer-block">
+                  <div class="timer-num" id="t-secs">12</div>
+                  <div class="timer-label">Giây</div>
+                </div>
+              </div>
+
+              <div class="sale-product-card">
+                <div class="sale-product-img">
+                  <img src="https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=600&q=80" alt="Bàn phím cơ Apex KeyForge">
+                </div>
+                <div class="sale-product-details">
+                  <h4 class="sale-product-name">Bàn phím cơ Apex KeyForge</h4>
+                  <div class="sale-product-prices">
+                    <span class="sale-current-price">3,150,000₫</span>
+                    <span class="sale-old-price">4,500,000₫</span>
+                  </div>
+                  <div class="sale-progress-container">
+                    <div class="sale-progress-text">
+                      <span>Số lượng còn lại</span>
+                      <span id="remaining-stock-text">còn 14 chiếc</span>
+                    </div>
+                    <div class="sale-progress-bar-bg">
+                      <div class="sale-progress-bar-fill" id="stock-progress-bar" style="width: 70%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <button class="btn btn-primary" id="buy-flash-deal-btn" style="margin-top: 24px; width: 100%;">
+                <i class="fas fa-bolt"></i> Nhận Ưu Đãi Ngay
+              </button>
+            </div>
+
+            <!-- Interactive PC Builder Widget -->
+            <div class="widget-builder-card scroll-reveal" id="pc-builder-section">
+              <div class="widget-builder-header">
+                <h3 class="text-gradient-cyan">Bộ Tự Dựng PC ApexCustom</h3>
+                <p>Tự thiết kế cấu hình phần cứng tối ưu cho riêng bạn. Linh kiện sẽ phát sáng và tính toán giá thành trực tiếp theo thời gian thực.</p>
+              </div>
+
+              <div class="builder-interface">
+                <div class="builder-controls">
+                  
+                   <div class="builder-group">
+                    <label>Bộ vi xử lý (CPU)</label>
+                    <div class="builder-select-wrapper">
+                      <select class="builder-select" id="cpu-select">
+                        <option value="21000000" data-name="Intel Core Ultra 9 185H" data-part="cpu" selected>Intel Core Ultra 9 [+21.000.000đ]</option>
+                        <option value="18500000" data-name="Intel Core i9-14900KS" data-part="cpu">Intel Core i9-14900KS [+18.500.000đ]</option>
+                        <option value="15800000" data-name="AMD Ryzen 9 7950X3D" data-part="cpu">AMD Ryzen 9 7950X3D [+15.800.000đ]</option>
+                        <option value="14000000" data-name="Intel Core i7-14700" data-part="cpu">Intel Core i7-14700 [+14.000.000đ]</option>
+                        <option value="9500000" data-name="AMD Ryzen 7 7800X3D" data-part="cpu">AMD Ryzen 7 7800X3D [+9.500.000đ]</option>
+                        <option value="7500000" data-name="Intel Core i5-14600K" data-part="cpu">Intel Core i5-14600K [+7.500.000đ]</option>
+                        <option value="5200000" data-name="AMD Ryzen 5 7600X" data-part="cpu">AMD Ryzen 5 7600X [+5.200.000đ]</option>
+                        <option value="3200000" data-name="Intel Core i3-14100" data-part="cpu">Intel Core i3-14100 [+3.200.000đ]</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="builder-group">
+                    <label>Card đồ họa (GPU)</label>
+                    <div class="builder-select-wrapper">
+                      <select class="builder-select" id="gpu-select">
+                        <option value="39000000" data-name="NVIDIA RTX 4090 24GB" data-part="gpu" selected>NVIDIA RTX 4090 24GB [+39.000.000đ]</option>
+                        <option value="22500000" data-name="NVIDIA RTX 4080 Super" data-part="gpu">NVIDIA RTX 4080 Super [+22.500.000đ]</option>
+                        <option value="24500000" data-name="AMD Radeon RX 7900 XTX" data-part="gpu">AMD Radeon RX 7900 XTX [+24.500.000đ]</option>
+                        <option value="14500000" data-name="NVIDIA RTX 4070 Ti" data-part="gpu">NVIDIA RTX 4070 Ti [+14.500.000đ]</option>
+                        <option value="13500000" data-name="AMD Radeon RX 7800 XT" data-part="gpu">AMD Radeon RX 7800 XT [+13.500.000đ]</option>
+                        <option value="8500000" data-name="NVIDIA RTX 4060 8GB" data-part="gpu">NVIDIA RTX 4060 8GB [+8.500.000đ]</option>
+                        <option value="4800000" data-name="NVIDIA RTX 3050 8GB" data-part="gpu">NVIDIA RTX 3050 8GB [+4.800.000đ]</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="builder-group">
+                    <label>Bộ nhớ trong (RAM)</label>
+                    <div class="builder-select-wrapper">
+                      <select class="builder-select" id="ram-select">
+                        <option value="10500000" data-name="Corsair 96GB DDR5 5600" data-part="ram">Corsair 96GB DDR5 5600MHz [+10.500.000đ]</option>
+                        <option value="6000000" data-name="64GB DDR5 Dual Channel" data-part="ram" selected>64GB DDR5 Kênh Đôi [+6.000.000đ]</option>
+                        <option value="3500000" data-name="Corsair RGB 32GB DDR5" data-part="ram">Corsair RGB 32GB DDR5 5600MHz [+3.500.000đ]</option>
+                        <option value="1500000" data-name="16GB DDR5 4800MHz" data-part="ram">16GB DDR5 4800MHz [+1.500.000đ]</option>
+                        <option value="950000" data-name="Kingston 8GB DDR5 4800" data-part="ram">Kingston 8GB DDR5 4800MHz [+950.000đ]</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="builder-group">
+                    <label>Nguồn máy tính (PSU)</label>
+                    <div class="builder-select-wrapper">
+                      <select class="builder-select" id="psu-select">
+                        <option value="10500000" data-name="ASUS ROG Thor 1200W" data-part="psu">ASUS ROG Thor 1200W Platinum II [+10.500.000đ]</option>
+                        <option value="4800000" data-name="Corsair RM1000x 1000W" data-part="psu" selected>Corsair RM1000x 1000W 80+ Gold [+4.800.000đ]</option>
+                        <option value="2900000" data-name="MSI MAG A850GL 850W" data-part="psu">MSI MAG A850GL 850W PCIe 5.0 [+2.900.000đ]</option>
+                        <option value="850000" data-name="Deepcool PF550 550W" data-part="psu">Deepcool PF550 550W [+850.000đ]</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="builder-group">
+                    <label>Ổ cứng lưu trữ (SSD)</label>
+                    <div class="builder-select-wrapper">
+                      <select class="builder-select" id="ssd-select">
+                        <option value="5900000" data-name="Samsung 990 Pro 2TB M.2" data-part="ssd" selected>Samsung 990 Pro 2TB M.2 NVMe [+5.900.000đ]</option>
+                        <option value="3600000" data-name="WD Black SN850X 1TB M.2" data-part="ssd">WD Black SN850X 1TB M.2 NVMe [+3.600.000đ]</option>
+                        <option value="1850000" data-name="Kingston NV2 1TB Gen4" data-part="ssd">Kingston NV2 1TB PCIe 4.0 NVMe [+1.850.000đ]</option>
+                        <option value="9800000" data-name="Crucial T700 Gen5 2TB" data-part="ssd">Crucial T700 Gen5 2TB NVMe [+9.800.000đ]</option>
+                      </select>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="builder-visualizer">
+                  <div class="case-graphics active" id="case-glow-indicator">
+                    <div class="ram-block active" id="visual-ram" title="RAM Slot Glow"></div>
+                    <div class="cpu-block active" id="visual-cpu">CPU</div>
+                    <div class="gpu-block active" id="visual-gpu">GPU</div>
+                  </div>
+                  
+                  <div class="builder-pricing">
+                    <div class="builder-total-label">Tổng Giá Dự Kiến</div>
+                    <div class="builder-total-price" id="builder-total">69,500,000đ</div>
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn btn-primary" id="add-custom-pc-btn" style="width: 100%;">
+                <i class="fas fa-shopping-cart"></i> Thêm Cấu Hình PC vào Giỏ Hàng
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Catalog Section -->
+      <section class="catalog-section" id="products-catalog">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle">Kho Thiết Bị</span>
+            <h2 class="section-title text-gradient-cyan">Khám Phá Phần Cứng Chuyên Nghiệp</h2>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="catalog-tabs" id="catalog-tab-filters">
+              <button class="tab-btn active" data-filter="all">Tất Cả</button>
+              <button class="tab-btn" data-filter="laptop">Laptop</button>
+              <button class="tab-btn" data-filter="desktop">PC Để Bàn</button>
+              <button class="tab-btn" data-filter="components">Linh Kiện</button>
+              <button class="tab-btn" data-filter="accessories">Phụ Kiện</button>
+            </div>
+
+            <div class="filter-group">
+              <div class="search-bar-container" style="display: block; width: 220px;">
+                <i class="fas fa-filter"></i>
+                <input type="text" id="catalog-search" class="search-input" placeholder="Lọc tìm kiếm...">
+              </div>
+              
+              <select class="filter-select" id="sort-select">
+                <option value="featured">Nổi Bật Nhất</option>
+                <option value="price-asc">Giá: Thấp đến Cao</option>
+                <option value="price-desc">Giá: Cao đến Thấp</option>
+                <option value="rating">Đánh Giá Cao Nhất</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="products-grid" id="products-grid-container">
+            <!-- Dynamically Rendered Products -->
+          </div>
+
+          <!-- Phân trang (Pagination) -->
+          <div class="pagination-container" id="catalog-pagination"></div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <div class="container footer-inner">
+          <div class="footer-grid">
+            
+            <!-- Cột 1: Thương Hiệu & Mạng Xã Hội -->
+            <div class="footer-col">
+              <a href="#" class="logo" style="margin-bottom: 20px;">
+                <div class="logo-icon"></div>
+                <span class="text-gradient-neon">ApexByte</span>
+              </a>
+              <p>Kiến tạo các cấu hình máy tính siêu hiệu năng và các thiết bị ngoại vi cao cấp nhất phục vụ cho sự đắm chìm tuyệt đối của game thủ và các nhà sáng tạo nội dung chuyên nghiệp.</p>
+              <div class="social-links">
+                <a href="#" class="icon-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="icon-btn" title="Discord"><i class="fab fa-discord"></i></a>
+                <a href="#" class="icon-btn" title="Youtube"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="icon-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+
+            <!-- Cột 2: Hệ Sinh Thái Phần Cứng (Hardware Ecosystem) -->
+            <div class="footer-col">
+              <h4>Hệ Sinh Thái Phần Cứng</h4>
+              <div class="footer-links">
+                <a href="#products-catalog" class="footer-link">Laptop Gaming & Workstation</a>
+                <a href="#products-catalog" class="footer-link">PC Custom High-End</a>
+                <a href="#products-catalog" class="footer-link">Thiết Bị Ngoại Vi Custom</a>
+                <a href="#products-catalog" class="footer-link">Linh Kiện & Tản Nhiệt Nước</a>
+                <a href="#products-catalog" class="footer-link">Phần Cứng Bản Giới Hạn</a>
+              </div>
+            </div>
+
+            <!-- Cột 3: Trung Tâm Hỗ Trợ (Service & Support) -->
+            <div class="footer-col">
+              <h4>Dịch Vụ & Hỗ Trợ</h4>
+              <div class="footer-links">
+                <a href="#" class="footer-link">Chính Sách Bảo Hành Gold 3 Năm</a>
+                <a href="#" class="footer-link">Chính Sách Đổi Trả Hỏa Tốc</a>
+                <a href="#" class="footer-link">Hướng Dẫn Tự Build PC Custom</a>
+                <a href="#" class="footer-link">Tra Cứu Đơn Hàng & Vận Chuyển</a>
+                <a href="#" class="footer-link">Hỗ Trợ Kỹ Thuật AI 24/7</a>
+              </div>
+            </div>
+
+            <!-- Cột 4: Về ApexByte & Cộng Đồng (Brand & Community) -->
+            <div class="footer-col">
+              <h4>Về ApexByte</h4>
+              <div class="footer-links">
+                <a href="#" class="footer-link">Câu Chuyện Thương Hiệu</a>
+                <a href="#" class="footer-link">Showroom Trải Nghiệm</a>
+                <a href="#" class="footer-link">Góc Cộng Đồng & Esport</a>
+                <a href="#" class="footer-link">Chương Trình Đại Sứ Apex</a>
+                <a href="#" class="footer-link">Tuyển Dụng Nhân Tài (Careers)</a>
+              </div>
+            </div>
+
+            <!-- Cột 5: Bản Tin & Thanh Toán (Newsletter & Payments) -->
+            <div class="footer-col">
+              <h4>Bản Tin & Thanh Toán</h4>
+              <p style="font-size: 13px; margin-bottom: 12px;">Đăng ký nhận ưu đãi đặc quyền, driver và mẹo tối ưu phần cứng sớm nhất.</p>
+              <form class="newsletter-form" id="newsletter-form" onsubmit="event.preventDefault();" style="margin-bottom: 20px;">
+                <div class="newsletter-input-wrapper">
+                  <input type="email" id="newsletter-email" class="newsletter-input" placeholder="Nhập email..." required>
+                  <button type="submit" class="newsletter-btn" id="newsletter-submit">Đăng Ký</button>
+                </div>
+              </form>
+              <h4 style="font-size: 13px; margin-bottom: 8px; text-transform: uppercase;">Thanh Toán An Toàn</h4>
+              <div class="payment-methods-logos" style="display: flex; gap: 14px; font-size: 22px; color: var(--text-muted);">
+                <i class="fab fa-cc-visa" title="Visa Card" style="transition: color 0.2s;" onmouseover="this.style.color='#1a1f71'" onmouseout="this.style.color=''"></i>
+                <i class="fab fa-cc-mastercard" title="Mastercard" style="transition: color 0.2s;" onmouseover="this.style.color='#eb001b'" onmouseout="this.style.color=''"></i>
+                <i class="fab fa-cc-jcb" title="JCB Card" style="transition: color 0.2s;" onmouseover="this.style.color='#0061a8'" onmouseout="this.style.color=''"></i>
+                <i class="fas fa-qrcode" title="QR-Pay Ngân Hàng" style="transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color=''"></i>
+                <i class="fas fa-money-bill-wave" title="COD Tiền Mặt" style="transition: color 0.2s;" onmouseover="this.style.color='var(--success)'" onmouseout="this.style.color=''"></i>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="footer-bottom">
+            <div>&copy; 2026 Bản quyền thuộc về ApexByte Technology.</div>
+            <div style="display: flex; gap: 24px;">
+              <a href="#" class="footer-link">Chỉ mục Hệ thống</a>
+              <a href="#" class="footer-link">Chính sách bảo mật</a>
+              <a href="#" class="footer-link">Giấy phép phần cứng</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+
+    <!-- 3. DEDICATED CHECKOUT VIEW -->
+    <div id="checkout-view" class="view-pane" style="display: none;">
+      <!-- Header giống Store để người dùng dễ điều hướng hoặc quay lại -->
+      <header id="checkout-header">
+        <div class="container header-inner">
+          <a href="#" class="logo" id="checkout-logo-back">
+            <div class="logo-icon"></div>
+            <span class="text-gradient-neon">ApexByte</span>
+          </a>
+          <button class="btn btn-secondary btn-small" id="back-to-store-btn-top">
+            <i class="fas fa-arrow-left"></i> Quay lại cửa hàng
+          </button>
+        </div>
+      </header>
+
+      <div class="container checkout-container">
+        <!-- Main Form & Invoice Grid -->
+        <div class="checkout-grid" id="checkout-form-grid">
+          
+          <!-- Cột Trái: Thông tin giao hàng & Thanh toán -->
+          <div class="checkout-billing-card">
+            <h2 class="text-gradient-cyan" style="margin-bottom: 24px;"><i class="fas fa-shipping-fast"></i> Thông Tin Giao Hàng</h2>
+            
+            <form id="checkout-shipping-form" onsubmit="event.preventDefault();">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label>Họ và tên người nhận</label>
+                  <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="chk-fullname" placeholder="Nguyễn Văn A" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Số điện thoại</label>
+                  <div class="input-wrapper">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="chk-phone" placeholder="0987654321" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 16px;">
+                <label>Địa chỉ Email</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-envelope"></i>
+                  <input type="email" id="chk-email" placeholder="name@example.com" required>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 16px;">
+                <label>Địa chỉ nhận hàng chi tiết</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <input type="text" id="chk-address" placeholder="Số 123 Đường ABC, Quận/Huyện, Tỉnh/Thành Phố" required>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 16px;">
+                <label>Ghi chú đơn hàng (Tùy chọn)</label>
+                <div class="input-wrapper" style="padding: 10px 16px 10px 44px;">
+                  <i class="fas fa-pencil-alt" style="top: 24px;"></i>
+                  <textarea id="chk-notes" placeholder="Ví dụ: Giao hàng vào giờ hành chính, gọi trước khi đến..." style="width: 100%; height: 60px; background: transparent; color: inherit; outline: none; border: none; resize: none;"></textarea>
+                </div>
+              </div>
+
+              <h2 class="text-gradient-cyan" style="margin-top: 40px; margin-bottom: 24px;"><i class="fas fa-credit-card"></i> Phương Thức Thanh Toán</h2>
+              
+              <div class="payment-methods-grid">
+                <label class="payment-method-option active" id="pay-cod-label">
+                  <input type="radio" name="payment-method" value="COD" checked>
+                  <div class="pay-method-desc">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <div>
+                      <strong>Thanh toán COD</strong>
+                      <p>Thanh toán bằng tiền mặt khi nhận hàng.</p>
+                    </div>
+                  </div>
+                </label>
+
+                <label class="payment-method-option" id="pay-bank-label">
+                  <input type="radio" name="payment-method" value="BANK">
+                  <div class="pay-method-desc">
+                    <i class="fas fa-university"></i>
+                    <div>
+                      <strong>Chuyển khoản Ngân hàng (Mã QR)</strong>
+                      <p>Quét mã QR để chuyển khoản nhanh 24/7.</p>
+                    </div>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Khu vực mã QR chuyển khoản động -->
+              <div class="qr-payment-area" id="qr-payment-area" style="display: none;">
+                <div class="qr-box">
+                  <!-- Tạo mockup QR code tuyệt đẹp với logo ApexByte -->
+                  <div class="qr-code-placeholder">
+                    <div class="qr-scanner-line"></div>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=247-Techcombank-190288889999-APEXBYTE" alt="QR Banking">
+                  </div>
+                  <div class="qr-details">
+                    <h3>Quét Mã QR Chuyển Khoản</h3>
+                    <p>Mở ứng dụng ngân hàng quét mã QR trên để chuyển khoản tự động, hoặc điền thông tin sau:</p>
+                    <ul>
+                      <li>Ngân hàng: <strong>Techcombank</strong></li>
+                      <li>Số tài khoản: <strong>190288889999</strong></li>
+                      <li>Chủ tài khoản: <strong>CÔNG TY CỔ PHẦN CÔNG NGHỆ APEXBYTE</strong></li>
+                      <li>Số tiền: <strong id="qr-bank-amount" style="color: var(--primary);">0đ</strong></li>
+                      <li>Nội dung chuyển khoản: <strong id="qr-bank-code" style="color: var(--secondary);">APEXBYTE_ORDER</strong></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- Cột Phải: Tóm tắt đơn hàng mua -->
+          <div class="checkout-summary-card">
+            <h2 class="text-gradient-cyan" style="margin-bottom: 24px;"><i class="fas fa-shopping-basket"></i> Đơn Hàng Của Bạn</h2>
+            
+            <div class="checkout-items-list" id="checkout-items-list">
+              <!-- Danh sách sản phẩm mua hiển thị động -->
+            </div>
+
+            <div class="checkout-pricing-summary">
+              <div class="summary-line">
+                <span>Tạm tính</span>
+                <span id="chk-subtotal">0₫</span>
+              </div>
+              <div class="summary-line">
+                <span>Phí vận chuyển</span>
+                <span style="color: var(--success); font-weight: 600;">MIỄN PHÍ</span>
+              </div>
+              <div class="summary-line total-row" style="margin-top: 16px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 16px;">
+                <span>Tổng cộng</span>
+                <span class="text-gradient-neon" id="chk-total" style="font-weight: 700; font-size: 24px;">0₫</span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="place-order-btn" style="width: 100%; margin-top: 32px; padding: 18px 0; font-size: 16px;">
+              <i class="fas fa-check-circle"></i> XÁC NHẬN ĐẶT HÀNG
+            </button>
+            
+            <button class="btn btn-secondary" id="back-to-store-btn-bottom" style="width: 100%; margin-top: 16px;">
+              <i class="fas fa-arrow-left"></i> Tiếp tục mua sắm
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Panel đặt hàng thành công -->
+        <div class="checkout-success-pane" id="checkout-success-pane" style="display: none;">
+          <div class="success-icon-wrapper">
+            <i class="fas fa-check"></i>
+          </div>
+          <h2 class="text-gradient-cyan">ĐẶT HÀNG THÀNH CÔNG!</h2>
+          <p class="success-desc">Hệ thống mạng ApexByte đã tiếp nhận dữ liệu đặt hàng của bạn. Mã số đơn hàng của bạn đã được lập chỉ mục thành công.</p>
+          
+          <div class="receipt-box">
+            <h3><i class="fas fa-receipt"></i> Tóm Tắt Biên Lai Đơn Hàng</h3>
+            <table class="receipt-table">
+              <tr>
+                <td>Mã đơn hàng:</td>
+                <td id="receipt-order-id" style="font-weight: 700; color: var(--primary);">#APB-100293</td>
+              </tr>
+              <tr>
+                <td>Người nhận:</td>
+                <td id="receipt-fullname">Nguyễn Văn A</td>
+              </tr>
+              <tr>
+                <td>Số điện thoại:</td>
+                <td id="receipt-phone">0987654321</td>
+              </tr>
+              <tr>
+                <td>Địa chỉ giao:</td>
+                <td id="receipt-address">Số 123 Đường ABC</td>
+              </tr>
+              <tr>
+                <td>Hình thức thanh toán:</td>
+                <td id="receipt-payment">COD</td>
+              </tr>
+              <tr class="receipt-total-row">
+                <td>Tổng thanh toán:</td>
+                <td id="receipt-total" style="color: var(--secondary); font-weight: bold; font-size: 18px;">0đ</td>
+              </tr>
+            </table>
+          </div>
+          
+          <div class="success-footer-notes">
+            <i class="fas fa-truck-moving"></i> <span>Thời gian giao hàng dự kiến: <strong>1 - 3 ngày làm việc</strong>. Bộ phận CSKH sẽ gọi điện xác minh trước khi vận chuyển.</span>
+          </div>
+
+          <button class="btn btn-primary" id="success-return-store-btn" style="padding: 14px 40px; margin-top: 30px;">
+            <i class="fas fa-shopping-bag"></i> QUAY LẠI TRANG CHỦ CỬA HÀNG
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 3.5. PRODUCT DETAILS VIEW -->
+    <div id="product-details-view" class="view-pane" style="display: none;">
+      <header id="details-header">
+        <div class="container header-inner">
+          <a href="#" class="logo" id="details-logo-back">
+            <div class="logo-icon"></div>
+            <span class="text-gradient-neon">ApexByte</span>
+          </a>
+          <button class="btn btn-secondary btn-small" id="back-to-store-from-details-btn">
+            <i class="fas fa-arrow-left"></i> Quay lại cửa hàng
+          </button>
+        </div>
+      </header>
+
+      <div class="container details-container scroll-reveal">
+        <div class="details-grid">
+          
+          <!-- Cột Trái: Ảnh & Đánh Giá -->
+          <div class="details-media-card">
+            <div class="details-badge" id="det-badge">Bán Chạy</div>
+            <div class="details-image-wrapper">
+              <img src="" id="det-image" alt="Product Image">
+            </div>
+            <div class="details-rating-block">
+              <div class="det-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <strong id="det-rating">4.9</strong>
+              <span id="det-reviews">(142 đánh giá)</span>
+            </div>
+          </div>
+
+          <!-- Cột Phải: Thông tin chi tiết & Mua hàng -->
+          <div class="details-info-card">
+            <h1 class="text-gradient-cyan" id="det-name">Tên sản phẩm</h1>
+            <div class="details-price" id="det-price">0₫</div>
+            
+            <div class="details-specs-title">Thông Số Kỹ Thuật</div>
+            <div class="details-specs-grid" id="det-specs-list">
+              <!-- Nạp động qua JS -->
+            </div>
+
+            <div class="details-desc-title">Mô Tả Sản Phẩm</div>
+            <p class="details-description" id="det-description">Mô tả chi tiết...</p>
+
+            <div class="details-actions">
+              <div class="details-qty-wrapper">
+                <span class="qty-btn" id="det-dec-qty">-</span>
+                <span class="qty-num" id="det-qty-num">1</span>
+                <span class="qty-btn" id="det-inc-qty">+</span>
+              </div>
+              <button class="btn btn-primary" id="det-add-to-cart-btn" style="flex: 1; height: 50px;">
+                <i class="fas fa-shopping-cart"></i> Thêm vào giỏ hàng
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Sản phẩm liên quan -->
+        <div class="related-products-section" style="margin-top: 60px;">
+          <h2 class="text-gradient-cyan" style="margin-bottom: 24px;"><i class="fas fa-layer-group"></i> Sản Phẩm Liên Quan</h2>
+          <div class="products-grid" id="related-products-grid">
+            <!-- Nạp động sản phẩm liên quan qua JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. AUTH MODAL OVERLAY -->
+    <div class="modal-overlay" id="auth-modal-overlay">
+      <div class="auth-modal">
+        <div class="modal-close" id="close-auth-modal">
+          <i class="fas fa-times"></i>
+        </div>
+        
+        <div class="auth-tabs">
+          <div class="auth-tab-btn active" id="tab-login-btn">Đăng Nhập</div>
+          <div class="auth-tab-btn" id="tab-register-btn">Đăng Ký</div>
+        </div>
+
+        <div class="auth-forms">
+          <!-- Login Form -->
+          <form class="auth-form-pane active" id="login-form-pane" onsubmit="event.preventDefault();">
+            <div class="form-group">
+              <label>Địa chỉ Email</label>
+              <div class="input-wrapper">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="login-email" placeholder="name@example.com" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label>Mật khẩu</label>
+              <div class="input-wrapper">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="login-password" placeholder="••••••••" required>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <label class="form-checkbox">
+                <input type="checkbox">
+                <span>Ghi nhớ đăng nhập</span>
+              </label>
+              <a href="#" class="form-link">Quên mật khẩu?</a>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-login-btn">Đăng Nhập Ngay</button>
+          </form>
+
+          <!-- Register Form -->
+          <form class="auth-form-pane" id="register-form-pane" onsubmit="event.preventDefault();">
+            <div class="form-group">
+              <label>Tên tài khoản</label>
+              <div class="input-wrapper">
+                <i class="fas fa-user"></i>
+                <input type="text" id="register-username" placeholder="cyberpunk99" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Địa chỉ Email</label>
+              <div class="input-wrapper">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="register-email" placeholder="name@example.com" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Mật khẩu</label>
+              <div class="input-wrapper">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="register-password" placeholder="Tối thiểu 8 ký tự" required>
+              </div>
+            </div>
+
+            <label class="form-checkbox" style="font-size: 13px; color: var(--text-muted);">
+              <input type="checkbox" required>
+              <span>Tôi đồng ý với Điều khoản Dịch vụ & Chính sách Bảo mật</span>
+            </label>
+
+            <button type="submit" class="submit-btn" id="submit-register-btn">Tạo Tài Khoản</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sliding Cart Side Drawer -->
+    <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer-container">
+      <div class="cart-drawer-header">
+        <h3>Giỏ Hàng Của Bạn</h3>
+        <i class="fas fa-times close-cart-btn" id="close-cart-drawer"></i>
+      </div>
+
+      <div class="cart-items-container" id="cart-items-wrapper">
+        <!-- Dynamic Cart Items -->
+        <div class="cart-empty-state">
+          <i class="fas fa-shopping-basket cart-empty-icon"></i>
+          <p>Giỏ hàng của bạn đang trống. Hãy nâng cấp cấu hình ngay!</p>
+        </div>
+      </div>
+
+      <div class="cart-drawer-footer">
+        <div class="cart-summary-row">
+          <span>Phí Vận Chuyển</span>
+          <span style="color: var(--success); font-weight: 600;">MIỄN PHÍ</span>
+        </div>
+        <div class="cart-summary-row" style="font-size: 18px; font-weight: 700;">
+          <span>Tạm tính</span>
+          <div class="cart-summary-total" id="cart-subtotal">0đ</div>
+        </div>
+        
+        <button class="btn btn-primary" id="checkout-btn" style="width: 100%; margin-top: 10px;">
+          <i class="fas fa-credit-card"></i> Tiến Hành Thanh Toán An Toàn
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Live Chat Assistant Widget -->
+    <div class="chat-widget">
+      <div class="chat-trigger" id="chat-trigger-btn">
+        <i class="fas fa-comment-dots"></i>
+      </div>
+      <div class="chat-box" id="chat-box-container">
+        <div class="chat-header">
+          <div class="chat-avatar">
+            <i class="fas fa-robot"></i>
+          </div>
+          <div class="chat-info">
+            <h4>Trợ Lý Apex</h4>
+            <span>Đang Hoạt Động | Tư Vấn Tận Tâm</span>
+          </div>
+        </div>
+        <div class="chat-messages" id="chat-messages-box">
+          <div class="chat-msg bot">
+            Xin chào! Tôi là trợ lý ảo Apex. Bạn có cần hỗ trợ tư vấn chọn linh kiện, kiểm tra thông số máy hay đặt cấu hình PC theo yêu cầu không? Hãy hỏi tôi bất kỳ điều gì nhé!
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="chat-input-field" placeholder="Hỏi về benchmark GPU, sự tương thích linh kiện...">
+          <button class="chat-send-btn" id="chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications Area -->
+    <div class="toast-container" id="toast-notifications-container"></div>
+
+  </div>
+
+  <!-- Products Database -->
+  <script src="js/products.js"></script>
+  <!-- Application Core Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>
